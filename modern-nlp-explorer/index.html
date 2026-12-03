@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NLP.ASTRAL // Hệ Sinh Thái Ứng Dụng NLP Kỷ Nguyên Học Sâu Hiện Đại</title>
+  <meta name="description" content="Trải nghiệm đồ họa tương tác 3D khám phá các ứng dụng Xử lý Ngôn ngữ Tự nhiên (NLP) với các thế hệ mô hình Học sâu tối tân nhất." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Ambient Holographic Daylight Backdrop Layers -->
+  <div class="ambient-scene" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="holo-grid-plane"></div>
+    <canvas id="fxOverlayCanvas" class="fx-overlay-canvas"></canvas>
+  </div>
+
+  <!-- Top Scroll Energy Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Sticky Game-HUD Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Trang chủ NLP Astral">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2" />
+            <circle cx="12" cy="12" r="3" />
+            <path d="M12 2v7M21 7l-6.4 3.5M21 17l-6.4-3.5M12 22v-7M3 17l6.4-3.5M3 7l6.4 3.5" />
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text">NLP<span class="brand-accent">.ASTRAL</span></span>
+          <span class="brand-sub">NEURAL ENGINE // 2026 EDITION</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Điều hướng hệ thống">
+        <a href="#evolution" class="nav-link"><span class="nav-idx">01</span> Tiến hóa</a>
+        <a href="#applications" class="nav-link"><span class="nav-idx">02</span> Bản đồ Ứng dụng</a>
+        <a href="#lab" class="nav-link"><span class="nav-idx">03</span> Buồng Mô phỏng</a>
+        <a href="#architectures" class="nav-link"><span class="nav-idx">04</span> Kiến trúc Tối tân</a>
+        <a href="#quiz" class="nav-link"><span class="nav-idx">05</span> Thử thách</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="hud-fps-pill" title="Trạng thái kết xuất đồ họa thời gian thực">
+          <span class="status-led"></span>
+          <span id="hudFpsText">60 FPS • HOLO LIGHT</span>
+        </div>
+        <button class="vfx-toggle" id="vfxToggle" type="button" title="Bật/Tắt chế độ Ánh sáng Phản quang Cao">
+          <span>✨ VFX ULTRA</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Mở menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION: 3D Interactive Neural Core + HUD -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content reveal-item">
+          <div class="hud-chip">
+            <span class="hud-chip-ping"></span>
+            <span class="hud-chip-code">SYS.GEN-5</span>
+            <span>FRONTIER DEEP LEARNING &amp; AGENTIC NLP</span>
+          </div>
+
+          <h1 class="hero-title">
+            Kỷ Nguyên <span class="prismatic-text">Trí Tuệ Ngôn Ngữ</span> &amp; Mạng Nơ-Ron Sâu Hiện Đại
+          </h1>
+
+          <p class="hero-subtitle">
+            Khám phá trực quan cách các thế hệ mô hình tiên tiến nhất — từ <strong>Transformer Đa đầu</strong>, <strong>Sparse Mixture-of-Experts (MoE)</strong>, <strong>Reasoning LLMs (RLVR)</strong>, <strong>Diffusion Language Models</strong> đến <strong>Tác tử Đa phương thức Tự chủ</strong> — đang tái định hình mọi lĩnh vực tri thức nhân loại.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#applications" class="btn btn-primary btn-glint">
+              <span>Khởi động Bản đồ 12+ Ứng dụng</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#lab" class="btn btn-holo">
+              <span>⚡ Vào Buồng Mô Phỏng Tương Tác</span>
+            </a>
+          </div>
+
+          <div class="hero-telemetry-grid">
+            <div class="telemetry-card tilt-card">
+              <span class="hud-corner tl"></span><span class="hud-corner br"></span>
+              <span class="tele-label">QUY MÔ NGỮ CẢNH</span>
+              <span class="tele-value" data-count="10">1M – 10M+</span>
+              <span class="tele-sub">Tokens xử lý đồng thời</span>
+            </div>
+            <div class="telemetry-card tilt-card">
+              <span class="hud-corner tl"></span><span class="hud-corner br"></span>
+              <span class="tele-label">KIẾN TRÚC HIỆN ĐẠI</span>
+              <span class="tele-value">MoE + RLVR</span>
+              <span class="tele-sub">Test-Time Compute Suy luận sâu</span>
+            </div>
+            <div class="telemetry-card tilt-card">
+              <span class="hud-corner tl"></span><span class="hud-corner br"></span>
+              <span class="tele-label">TRẢI NGHIỆM THỰC HÀNH</span>
+              <span class="tele-value">4 Phòng Lab</span>
+              <span class="tele-sub">Mô phỏng trực tiếp thời gian thực</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Interactive Neural Core Stage -->
+        <div class="hero-3d-stage reveal-item">
+          <div class="core-hud-frame tilt-card" id="coreStageCard">
+            <span class="hud-corner tl"></span>
+            <span class="hud-corner tr"></span>
+            <span class="hud-corner bl"></span>
+            <span class="hud-corner br"></span>
+
+            <div class="core-hud-topbar">
+              <span class="hud-mono-tag">● NEURAL HYPER-CORE v4.8</span>
+              <span class="hud-mono-coord" id="coreCoordReadout">ROT: 0.00° / SYNAPSE ACTIVE</span>
+            </div>
+
+            <div class="core-canvas-wrap">
+              <canvas id="neuralCoreCanvas" aria-label="Mô hình 3D lõi mạng nơ-ron ngôn ngữ tương tác"></canvas>
+
+              <!-- Floating Holographic Callouts -->
+              <div class="holo-callout callout-1">
+                <span class="callout-dot"></span>
+                <div>
+                  <strong>Multi-Head Attention</strong>
+                  <small>softmax(QK<sup>T</sup> / √d<sub>k</sub>)V</small>
+                </div>
+              </div>
+              <div class="holo-callout callout-2">
+                <span class="callout-dot"></span>
+                <div>
+                  <strong>Sparse MoE Router</strong>
+                  <small>Top-K Active Experts</small>
+                </div>
+              </div>
+              <div class="holo-callout callout-3">
+                <span class="callout-dot"></span>
+                <div>
+                  <strong>Chain-of-Thought RL</strong>
+                  <small>Test-Time Verification</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="core-hud-bottombar">
+              <span>🖱️ Di chuyển chuột để xoay không gian 3D &amp; kích hoạt xung Photon</span>
+              <button type="button" class="pulse-trigger-btn" id="triggerPulseBtn">Phát Xung Suy Luận ⚡</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: EVOLUTION TIMELINE -->
+    <section class="section" id="evolution">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line"></span>
+            <span class="section-eyebrow">CHƯƠNG 01 // TIẾN TRÌNH ĐỘT PHÁ</span>
+          </div>
+          <h2 class="section-title">6 Cột Mốc Tiến Hóa Từ Vector Tĩnh Đến Hệ Sinh Thái Suy Luận</h2>
+          <p class="section-desc">
+            Mỗi thế hệ kiến trúc học sâu ra đời đều phá vỡ giới hạn tính toán của thế hệ trước, mở ra những lớp ứng dụng ngôn ngữ hoàn toàn mới.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper reveal-item">
+          <div class="timeline-tabs" id="timelineTabs" role="tablist" aria-label="Các giai đoạn tiến hóa NLP"></div>
+          <div class="timeline-detail-card holo-panel" id="timelineDetail" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: APPLICATIONS EXPLORER -->
+    <section class="section section-tinted" id="applications">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line"></span>
+            <span class="section-eyebrow">CHƯƠNG 02 // BẢN ĐỒ TÁC CHIẾN ỨNG DỤNG</span>
+          </div>
+          <h2 class="section-title">12 Hệ Thống Ứng Dụng NLP Trọng Tâm Kỷ Nguyên Mới</h2>
+          <p class="section-desc">
+            Chạm vào từng thẻ mô-đun để mở giao diện phân tích chuyên sâu: <strong>kiến trúc mạng nơ-ron tối tân</strong>, <strong>chuỗi pipeline kỹ thuật</strong>, <strong>ví dụ thực chiến</strong> và <strong>thước đo chuẩn công nghiệp</strong>.
+          </p>
+        </div>
+
+        <div class="explorer-controls reveal-item">
+          <div class="filter-pills" id="categoryFilters" role="group" aria-label="Bộ lọc danh mục"></div>
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input type="search" id="appSearchInput" placeholder="Quét nhanh mô-đun (VD: GraphRAG, Agent, Y sinh, Code, Giọng nói...)" aria-label="Tìm kiếm ứng dụng" />
+          </div>
+        </div>
+
+        <div class="apps-grid" id="appsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE SIMULATION CHAMBER -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line"></span>
+            <span class="section-eyebrow">CHƯƠNG 03 // BUỒNG MÔ PHỎNG TƯƠNG TÁC THỜI GIAN THỰC</span>
+          </div>
+          <h2 class="section-title">Trực Quan Hóa Cơ Chế Vận Hành Bên Trong Mạng Nơ-Ron</h2>
+          <p class="section-desc">
+            Tương tác trực tiếp với 4 lõi kỹ thuật đứng sau các mô hình ngôn ngữ thế hệ mới: từ giải mã Subword Vector, tia liên kết Self-Attention, luồng năng lượng RAG đến bóc tách thực thể đa tác vụ.
+          </p>
+        </div>
+
+        <div class="lab-container holo-panel reveal-item">
+          <div class="lab-nav" role="tablist" aria-label="Các buồng mô phỏng">
+            <button class="lab-tab active" data-lab="tokenizer" role="tab" aria-selected="true">
+              <span class="lab-tab-num">SIM-01</span>
+              <span>Tokenization &amp; Tensor</span>
+            </button>
+            <button class="lab-tab" data-lab="attention" role="tab" aria-selected="false">
+              <span class="lab-tab-num">SIM-02</span>
+              <span>Tia Liên kết Self-Attention</span>
+            </button>
+            <button class="lab-tab" data-lab="rag" role="tab" aria-selected="false">
+              <span class="lab-tab-num">SIM-03</span>
+              <span>Luồng Suy luận Agentic RAG</span>
+            </button>
+            <button class="lab-tab" data-lab="multitask" role="tab" aria-selected="false">
+              <span class="lab-tab-num">SIM-04</span>
+              <span>Bóc tách NER &amp; Cảm xúc</span>
+            </button>
+          </div>
+
+          <div class="lab-panels">
+            <!-- Lab 1 -->
+            <div class="lab-panel active" id="lab-tokenizer" role="tabpanel">
+              <div class="lab-panel-header">
+                <div>
+                  <h3>Bộ Phân Giải Subword BPE &amp; Ánh Xạ Không Gian Tensor</h3>
+                  <p>Quan sát cách các mô hình thế hệ mới (Tokenizer từ vựng lớn 150k–256k) chia tách tiếng Việt và thuật ngữ chuyên ngành thành các Vector đặc trưng nhiều chiều.</p>
+                </div>
+                <div class="preset-group">
+                  <button class="chip-btn" type="button" data-token-preset="Kiến trúc Mixture-of-Experts và Test-Time Compute giúp mô hình suy luận sâu vượt trội.">Mẫu 1: MoE &amp; Suy luận</button>
+                  <button class="chip-btn" type="button" data-token-preset="Hệ thống GraphRAG kết nối Đồ thị Tri thức giảm thiểu ảo giác (hallucination) trong y khoa!">Mẫu 2: GraphRAG Y khoa</button>
+                </div>
+              </div>
+
+              <div class="tokenizer-workspace">
+                <label for="tokenizerInput" class="field-label">Nhập chuỗi ngôn ngữ đầu vào để quét Tensor:</label>
+                <textarea id="tokenizerInput" rows="2" class="lab-textarea">Kiến trúc Mixture-of-Experts và Test-Time Compute giúp mô hình suy luận sâu vượt trội.</textarea>
+
+                <div class="token-metrics-bar" id="tokenMetrics"></div>
+
+                <div class="token-output-grid">
+                  <div class="token-box-panel">
+                    <h4>Phân đoạn Subword Tokens (Ranh giới Lượng tử Từ vựng)</h4>
+                    <div class="tokens-visual" id="tokensVisual"></div>
+                  </div>
+                  <div class="token-box-panel">
+                    <h4>Ánh xạ Token ID &amp; Phổ Vector Ẩn (d<sub>model</sub> Projection)</h4>
+                    <div class="tokens-vectors" id="tokensVectors"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lab 2 -->
+            <div class="lab-panel" id="lab-attention" role="tabpanel">
+              <div class="lab-panel-header">
+                <div>
+                  <h3>Trường Lực Self-Attention &amp; Giải Quyết Nhập Nhằng Ngữ Nghĩa</h3>
+                  <p>Di chuột qua từng nút từ vựng để kích hoạt chùm tia photon thể hiện cường độ chú ý a<sub>ij</sub> = softmax(q<sub>i</sub> · k<sub>j</sub> / √d<sub>k</sub>).</p>
+                </div>
+                <div class="preset-group" id="attentionSentenceSelector"></div>
+              </div>
+
+              <div class="attention-workspace">
+                <div class="attention-instruction">
+                  <span class="hint-badge">INTERACTIVE HUD</span> Chạm hoặc lướt chuột lên từ <strong>"nó"</strong> hoặc <strong>"ngân hàng"</strong> để xem tia liên kết ngữ cảnh động:
+                </div>
+                <div class="attention-stage" id="attentionStage">
+                  <svg id="attentionSvg" class="attention-svg" aria-hidden="true"></svg>
+                  <div class="attention-tokens-row" id="attentionTokensRow"></div>
+                </div>
+                <div class="attention-insight-box" id="attentionInsightBox"></div>
+              </div>
+            </div>
+
+            <!-- Lab 3 -->
+            <div class="lab-panel" id="lab-rag" role="tabpanel">
+              <div class="lab-panel-header">
+                <div>
+                  <h3>Mô Phỏng Luồng Agentic RAG &amp; Đối Chiếu Chống Ảo Giác</h3>
+                  <p>Kích hoạt mô phỏng theo từng pha để thấy sự khác biệt giữa truy xuất kho Vector + Reranker có trích dẫn xác thực so với suy diễn mù mờ khi tắt RAG.</p>
+                </div>
+                <div class="rag-mode-toggle">
+                  <label class="switch-label">
+                    <input type="checkbox" id="ragEnableToggle" checked />
+                    <span class="switch-slider"></span>
+                    <span id="ragModeText">CHẾ ĐỘ: AGENTIC RAG ĐANG BẬT</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rag-workspace">
+                <div class="rag-query-bar">
+                  <label for="ragQuerySelect" class="field-label">Chọn kịch bản truy vấn chuyên sâu:</label>
+                  <div class="rag-controls-row">
+                    <select id="ragQuerySelect" class="lab-select"></select>
+                    <button id="runRagBtn" class="btn btn-primary btn-glint" type="button">⚡ Kích Hoạt Chuỗi Suy Luận</button>
+                  </div>
+                </div>
+
+                <div class="rag-stage-stepper" id="ragStageStepper">
+                  <div class="rag-node active"><span>01</span> Vectorize Query</div>
+                  <div class="rag-beam"></div>
+                  <div class="rag-node active"><span>02</span> Hybrid Search</div>
+                  <div class="rag-beam"></div>
+                  <div class="rag-node active"><span>03</span> Cross-Rerank</div>
+                  <div class="rag-beam"></div>
+                  <div class="rag-node active"><span>04</span> Verified Synthesis</div>
+                </div>
+
+                <div class="rag-pipeline-grid" id="ragPipelineGrid"></div>
+              </div>
+            </div>
+
+            <!-- Lab 4 -->
+            <div class="lab-panel" id="lab-multitask" role="tabpanel">
+              <div class="lab-panel-header">
+                <div>
+                  <h3>Trích Xuất Cấu Trúc Đa Tác Vụ: NER, Cảm Xúc Khía Cạnh &amp; Tóm Tắt</h3>
+                  <p>Phân tách đồng thời các thực thể định danh, sắc thái cảm xúc trái chiều trong cùng câu và tổng hợp tóm tắt điều hành.</p>
+                </div>
+                <div class="preset-group" id="multitaskSelector"></div>
+              </div>
+
+              <div class="multitask-workspace" id="multitaskWorkspace"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CUTTING-EDGE ARCHITECTURES & FRONTIERS -->
+    <section class="section section-tinted" id="architectures">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line"></span>
+            <span class="section-eyebrow">CHƯƠNG 04 // HỆ KIẾN TRÚC TỐI TÂN NHẤT</span>
+          </div>
+          <h2 class="section-title">Ma Trận Các Họ Mô Hình Nền Tảng Thế Hệ Mới</h2>
+          <p class="section-desc">
+            Từ các mô hình Suy luận Chuỗi Tư duy (Reasoning RLVR), Chuyên gia Thưa (Ultra-Sparse MoE), Mô hình Khuếch tán Ngôn ngữ (Diffusion LLMs) đến Encoder tốc độ siêu thanh.
+          </p>
+        </div>
+
+        <div class="arch-cards-grid" id="archCardsGrid"></div>
+
+        <!-- Frontiers HUD Panel -->
+        <div class="frontiers-panel holo-panel reveal-item">
+          <div class="frontiers-header">
+            <span class="hud-mono-tag">● NEXT-GEN RESEARCH VECTORS</span>
+            <h3>5 Đỉnh Cao Công Nghệ Đang Định Hình Tương Lai NLP</h3>
+            <p>Những hướng đột phá mũi nhọn kết hợp học sâu, học tăng cường có kiểm chứng và tương tác thế giới thực.</p>
+          </div>
+          <div class="frontiers-grid">
+            <div class="frontier-item tilt-card">
+              <span class="frontier-tag">VEC-01 // RLVR &amp; TEST-TIME COMPUTE</span>
+              <h4>Suy Luận Tự Kiểm Chứng Sâu</h4>
+              <p>Mô hình tự phân bổ năng lực tính toán lúc suy luận, sinh hàng nghìn bước suy nghĩ ẩn, tự phát hiện mâu thuẫn toán học/code và quay lui tìm lời giải tối ưu.</p>
+            </div>
+            <div class="frontier-item tilt-card">
+              <span class="frontier-tag">VEC-02 // DIFFUSION LLMs</span>
+              <h4>Sinh Văn Bản Khuếch Tán Song Song</h4>
+              <p>Thay vì chỉ sinh tuần tự từng từ trái sang phải, Diffusion LLMs tinh chỉnh song song toàn bộ khối token với tốc độ vượt trội hàng chục lần và lập kế hoạch hai chiều.</p>
+            </div>
+            <div class="frontier-item tilt-card">
+              <span class="frontier-tag">VEC-03 // HYBRID LINEAR + ATTENTION</span>
+              <h4>Ngữ Cảnh Hàng Chục Triệu Token</h4>
+              <p>Lai ghép Mamba/SSM hoặc Gated DeltaNet với Full Attention giúp đọc trọn vẹn cả kho mã nguồn lớn hoặc hàng trăm cuốn sách với bộ nhớ tuyến tính.</p>
+            </div>
+            <div class="frontier-item tilt-card">
+              <span class="frontier-tag">VEC-04 // OMNI-MODAL &amp; WORLD ACTION</span>
+              <h4>Hợp Nhất Nghe – Nhìn – Nói – Hành Động</h4>
+              <p>Xử lý chung luồng token âm thanh thực, thị giác độ phân giải cao và điều khiển trực tiếp giao diện máy tính (Computer-Use Agents) với độ trễ mili-giây.</p>
+            </div>
+            <div class="frontier-item tilt-card">
+              <span class="frontier-tag">VEC-05 // GRAPHRAG &amp; VERIFIABLE AI</span>
+              <h4>Tri Thức Đồ Thị &amp; Chống Ảo Giác</h4>
+              <p>Liên kết LLM với Đồ thị Tri thức động và bộ kiểm chứng logic hình thức cho các tác vụ đòi hỏi độ chuẩn xác tuyệt đối trong Y khoa, Pháp luật và Tài chính.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: QUIZ -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line"></span>
+            <span class="section-eyebrow">CHƯƠNG 05 // KIỂM ĐỊNH NĂNG LỰC HỆ THỐNG</span>
+          </div>
+          <h2 class="section-title">Thử Thách Kiến Thức Kỹ Sư NLP Hiện Đại</h2>
+          <p class="section-desc">
+            Hoàn thành 5 tình huống thực chiến về thiết kế kiến trúc, tối ưu hiệu năng và triển khai mô hình ngôn ngữ thế hệ mới.
+          </p>
+        </div>
+
+        <div class="quiz-card holo-panel reveal-item" id="quizContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Holographic Deep-Dive Modal -->
+  <div class="modal-backdrop" id="appModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog holo-panel">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Đóng cửa sổ chi tiết">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">NLP<span class="brand-accent">.ASTRAL</span></span>
+        <p>Hệ thống Khám phá Trực quan Ứng dụng NLP trong Kỷ nguyên Học sâu Hiện đại • Luminous Holographic Engine.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#evolution">Tiến hóa</a>
+        <a href="#applications">12+ Ứng dụng</a>
+        <a href="#lab">Buồng Mô phỏng</a>
+        <a href="#architectures">Kiến trúc Tối tân</a>
+        <a href="#quiz">Thử thách</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
